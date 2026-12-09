@@ -118,11 +118,39 @@ DUID). That path is **written but untested**.
 - `libdisplay-capture-api` caps at 960x540 unless the `pensee_support` feature flag is set.
 - `secvideo_api_capture_screen_lock` is a mutex, not a frame freeze; captures fail while it is held.
 
+## Android TV / Google TV
+
+`atv.py` controls an Android TV over the **Android TV Remote protocol v2**, the one the Google TV phone app uses
+([androidtvremote2](https://github.com/tronikos/androidtvremote2)). It needs no ADB or developer options. Used with
+a TCL "BeyondTV" (Android TV, Cast built in): `pair`, `info` and `volume` were tested on it. `key`, `hold`,
+`launch`, `on`/`off` and the app links in `APP_LINKS` have not been checked on a TV yet.
+
+```sh
+dns-sd -B _androidtvremote2._tcp local.          # find it (then dns-sd -L <name> ... for host and port)
+.venv/bin/python atv.py pair 192.168.0.60        # type the 6-character code shown on the TV
+.venv/bin/python atv.py info                     # on/off, app on screen, volume, model
+.venv/bin/python atv.py key HOME DPAD_DOWN DPAD_CENTER
+.venv/bin/python atv.py volume 10                # read, or step to an exact level
+.venv/bin/python atv.py launch netflix           # name from `atv.py apps`, a URL, or a package name
+.venv/bin/python atv.py off | on
+```
+
+Pairing writes a client certificate to `atv_cert/` and the address to `atv_config.json` (both git-ignored). The
+certificate is the credential: anyone who has it can control the TV. Ports: 6467 pairing, 6466 commands.
+
+- No absolute volume in the protocol: `volume N` presses VOLUME_UP/DOWN until the TV reports N. At 0 the TCL
+  reports itself as muted.
+- POWER is a toggle, so `on`/`off` read the state first and only press it when it differs.
+- No `text` command: the last `androidtvremote2` release for Python 3.9 (0.0.13) has no text input; every later
+  release requires Python 3.10.
+
 ## Layout
 
 ```
 remote.py            CLI
 samsung_tv.py        REST / WebSocket / UPnP / Wake-on-LAN client
+atv.py               CLI for the Android TV
+android_tv.py        Android TV Remote protocol v2 client (pairing, keys, apps, volume)
 youtube_cast.py      YouTube search + Lounge API casting
 tvshot/
   TVShot/            the on-TV service (C#, Tizen.NET)
