@@ -5,6 +5,8 @@ __pycache__/
 
 # secrets / per-TV state (pairing token, Samsung certs, account token)
 tv_config.json
+atv_config.json
+atv_cert/
 tvshot/cert/
 tvshot/access.json
 tvshot/ca/

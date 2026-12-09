@@ -13,6 +13,8 @@ through the YouTube Lounge API, the same path a phone uses, using the TV's scree
 - **Run every command below with `dangerouslyDisableSandbox: true`** (the search and the TV calls fail inside
   the sandbox).
 - Reply in Portuguese when the user wrote in Portuguese.
+- **Samsung only.** There is no YouTube playback for the Android TV (`atv.py`) yet. If the user wants a video
+  there, say so; at most open the app with `atv.py launch youtube` (untested; see tv-control).
 - This is the ONLY playback path that works. Do not try DIAL launch (403), `launch 111299001912 <deeplink>`
   (ignored) or typing into the YouTube app's search.
 

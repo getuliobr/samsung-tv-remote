@@ -2,3 +2,4 @@ websocket-client>=1.6   # remote control WebSocket
 numpy>=1.24             # screenshots (YUV -> RGB)
 pillow>=10              # screenshots (PNG)
 cryptography>=41        # optional: tvshot/samsung_cert.py (Samsung certificate flow)
+androidtvremote2==0.0.13   # last release for Python 3.9; Android TV remote protocol v2 (android_tv.py, atv.py)
